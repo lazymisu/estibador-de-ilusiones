@@ -16,13 +16,13 @@ public:
   void draw(sf::RenderWindow &window);
 
   const sf::FloatRect getBounds() const;
-
-  bool isHovered = false;
+  const bool isMouseHover() const;
 
 private:
   sf::RectangleShape rect_;
   sf::Sprite background_sprite_;
   sf::Text title_text_;
+  bool is_hovered_ = false;
 };
 
 #endif // !BUTTON_HPP

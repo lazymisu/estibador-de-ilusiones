@@ -39,8 +39,7 @@ void MenuState::handleInput(sf::Event event) {
           // context_.pushState(std::make_unique<SettingsState>(game_));
           break;
         case static_cast<int>(MenuOptions::EXIT):
-          // todo: fixear
-          // window.close();
+          context_.window.close();
           break;
         default:
           break;

@@ -4,7 +4,7 @@ Button::Button(float x, float y, const std::string &text, const sf::Font &font,
                const sf::Texture &texture)
     : background_sprite_(texture), title_text_(font, text, 32),
       rect_(static_cast<sf::Vector2f>(kButtonSize)) {
-  rect_.setFillColor({0, 0, 0});
+  rect_.setFillColor(sf::Color::Black);
   rect_.setPosition({x, y});
 
   background_sprite_.setPosition(rect_.getPosition());
@@ -21,11 +21,11 @@ Button::Button(float x, float y, const std::string &text, const sf::Font &font,
 void Button::handleInput(sf::Event event, sf::RenderWindow &window) {
   sf::Vector2f mousePos =
       window.mapPixelToCoords(sf::Mouse::getPosition(window));
-  isHovered = rect_.getGlobalBounds().contains(mousePos);
+  is_hovered_ = rect_.getGlobalBounds().contains(mousePos);
 }
 
 void Button::update(sf::Time dt, sf::RenderWindow &window) {
-  auto rect = isHovered ? kButtonHoverRect : kButtonNormalRect;
+  sf::Rect rect = is_hovered_ ? kButtonHoverRect : kButtonNormalRect;
   background_sprite_.setTextureRect(rect);
 }
 
@@ -37,3 +37,5 @@ void Button::draw(sf::RenderWindow &window) {
 const sf::FloatRect Button::getBounds() const {
   return rect_.getGlobalBounds();
 }
+
+const bool Button::isMouseHover() const { return is_hovered_; }
